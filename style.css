@@ -1,0 +1,939 @@
+/* --- VARIABLES CSS --- */
+:root {
+    --primary-color: #880000; /* Azul institucional (¡Nota: el color parece más un verde amarillento!) */
+    --secondary-color: #e0d1a7; /* Amarillo/Dorado complementario */
+    --accent-color: #300101; /* Naranja para acentos (¡Nota: el color parece más un amarillo verdoso!) */
+    --light-gray-color: #a32d2d; /* ¡Nota: el color es un rojo oscuro, no un gris claro! */
+    --dark-gray-color: #141414;
+    --text-color: #000000;
+    --white-color: #ffffff;
+    --font-family-primary: 'Arial', sans-serif; /* Cambia por tu fuente preferida */
+    --box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    --border-radius: 8px;
+    --transition-speed: 0.3s ease;
+}
+
+/* --- RESET BÁSICO Y ESTILOS GENERALES --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-family-primary);
+    line-height: 1.6;
+    color: var(--text-color);
+    background-color: var(--white-color);
+    font-size: 16px;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+ul {
+    list-style: none;
+}
+
+a {
+    text-decoration: none;
+    color: var(--primary-color);
+    transition: color var(--transition-speed);
+}
+
+a:hover {
+    color: var(--accent-color);
+}
+
+.section {
+    padding: 60px 0;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 2.5rem;
+    margin-bottom: 40px;
+    color: var(--primary-color);
+    position: relative;
+    padding-bottom: 10px;
+}
+
+.section-title::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 4px;
+    background-color: var(--secondary-color);
+}
+
+.bg-light {
+    background-color: var(--light-gray-color);
+}
+
+/* --- ESTILOS DE BOTONES --- */
+.btn {
+    display: inline-block;
+    background-color: var(--primary-color);
+    color: var(--white-color);
+    padding: 12px 25px;
+    border-radius: var(--border-radius);
+    font-weight: bold;
+    text-transform: uppercase;
+    transition: background-color var(--transition-speed), transform var(--transition-speed);
+    border: none;
+    cursor: pointer;
+}
+
+.btn:hover {
+    background-color: var(--accent-color);
+    color: var(--white-color);
+    transform: translateY(-2px);
+}
+
+.btn-secondary {
+    background-color: var(--secondary-color);
+    color: var(--dark-gray-color);
+}
+
+.btn-secondary:hover {
+    background-color: var(--accent-color);
+    color: var(--white-color);
+}
+
+.btn-link {
+    color: var(--primary-color);
+    font-weight: bold;
+}
+
+.btn-link:hover {
+    text-decoration: underline;
+}
+
+/* --- HEADER, NAVEGACIÓN Y BUSCADOR --- */
+.header {
+    background-color: var(--white-color);
+    padding: 15px 0;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    transition: background-color 0.3s, padding 0.3s;
+}
+
+.header.scrolled {
+    background-color: rgba(255, 255, 255, 0.95);
+    padding: 10px 0;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+.header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo-link {
+    display: flex;
+    align-items: center;
+    color: var(--primary-color);
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+.logo-img {
+    height: 50px; /* Ajusta según tu logo */
+    margin-right: 10px;
+    transition: height var(--transition-speed);
+}
+
+.header.scrolled .logo-img {
+    height: 40px;
+}
+
+.nav-toggle {
+    display: none; /* Oculto en desktop */
+    background: none;
+    border: none;
+    color: var(--primary-color);
+    font-size: 1.8rem;
+    cursor: pointer;
+}
+
+/* Este estilo asegura que el nav use flexbox correctamente */
+.nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 20px;
+}
+
+.nav-menu {
+    display: flex;
+    align-items: center;
+    gap: 15px; /* Se agregó del .nav-menu original */
+    list-style: none; /* Se agregó del .nav-menu original */
+    padding: 0; /* Se agregó del .nav-menu original */
+    margin: 0; /* Se agregó del .nav-menu original */
+}
+
+.nav-menu-item {
+    margin-left: 25px;
+    position: relative;
+}
+
+.nav-menu-link {
+    color: var(--dark-gray-color);
+    font-weight: 500;
+    padding: 10px 0;
+    position: relative;
+    transition: color var(--transition-speed);
+}
+
+.nav-menu-link::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: var(--secondary-color);
+    transition: width var(--transition-speed);
+}
+
+.nav-menu-link:hover,
+.nav-menu-link.active {
+    color: var(--primary-color);
+}
+
+.nav-menu-link:hover::after,
+.nav-menu-link.active::after {
+    width: 100%;
+}
+
+/* Menú Desplegable */
+.dropdown-icon {
+    margin-left: 5px;
+    font-size: 0.8em;
+    transition: transform var(--transition-speed);
+}
+
+.dropdown:hover .dropdown-icon {
+    transform: rotate(180deg);
+}
+
+.dropdown-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background-color: var(--white-color);
+    border-radius: 0 0 var(--border-radius) var(--border-radius);
+    box-shadow: var(--box-shadow);
+    padding: 10px 0;
+    min-width: 200px;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+    transition: opacity var(--transition-speed), visibility var(--transition-speed), transform var(--transition-speed);
+}
+
+.dropdown:hover .dropdown-menu {
+    display: block;
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.dropdown-menu li {
+    padding: 0;
+}
+
+.dropdown-link {
+    display: block;
+    padding: 10px 20px;
+    color: var(--dark-gray-color);
+    white-space: nowrap;
+}
+
+.dropdown-link:hover {
+    background-color: var(--light-gray-color);
+    color: var(--primary-color);
+}
+
+/* Botón de Registro en la Navegación */
+.registro-derecha {
+    margin-left: auto; /* Mueve el botón al extremo derecho */
+}
+
+.registro-boton {
+    padding: 10px 20px;
+    background-color: #8d0c0c;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.registro-boton:hover {
+    background-color: #2e0000;
+}
+
+/* Cabecera y Buscador general (se movió aquí por coherencia) */
+.cabecera {
+    background-color: #ffffff;
+    padding: 15px 30px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    border-bottom: 3px solid #ff7b00; /* Un color institucional de ejemplo */
+}
+
+.cabecera-contenido {
+    display: flex;
+    justify-content: space-between; /* Separa el logo y el buscador */
+    align-items: center;
+    max-width: 1200px; /* Ancho máximo del contenido de la cabecera */
+    margin: 0 auto; /* Centra el contenido */
+}
+
+.logo-contenedor {
+    flex-shrink: 0; /* Evita que el logo se encoja */
+}
+
+.logo-imagen {
+    height: 30px; /* Ajusta la altura según tu logo */
+    width: auto; /* Mantiene la proporción del logo */
+    display: block;
+}
+
+.buscador-contenedor {
+    display: flex;
+    align-items: center;
+}
+
+.formulario-busqueda {
+    display: flex;
+    border: 1px solid #ccc;
+    border-radius: 25px; /* Bordes redondeados para el contenedor del buscador */
+    overflow: hidden; /* Asegura que los bordes redondeados se apliquen bien */
+}
+
+.campo-busqueda {
+    padding: 10px 15px;
+    border: none;
+    outline: none;
+    font-size: 16px;
+    width: 250px; /* Ancho inicial del campo de búsqueda */
+    border-radius: 25px 0 0 25px; /* Redondeo solo en la parte izquierda */
+}
+
+.boton-busqueda {
+    padding: 10px 20px;
+    border: none;
+    background-color: #a32d2d; /* Color de ejemplo para el botón */
+    color: white;
+    cursor: pointer;
+    font-size: 16px;
+    border-radius: 0 25px 25px 0; /* Redondeo solo en la parte derecha */
+    transition: background-color 0.3s ease;
+}
+
+.boton-busqueda:hover {
+    background-color: #a58954; /* Color al pasar el mouse */
+}
+
+/* --- SLIDER / HERO SECTION --- */
+.slider {
+    position: relative;
+    height: calc(100vh - 70px); /* Ajusta según la altura de tu header */
+    min-height: 500px;
+    overflow: hidden;
+    margin-top: 70px; /* Espacio para el header fijo */
+}
+
+.slider-container {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    transition: transform 0.7s cubic-bezier(0.68, -0.55, 0.27, 1.55); /* Animación de slide */
+}
+
+.slide {
+    min-width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    opacity: 0;
+    transition: opacity 1s ease-in-out;
+}
+
+.slide.active {
+    opacity: 1;
+}
+
+.slide::before { /* Overlay oscuro para mejor legibilidad del texto */
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+}
+
+.slide-content {
+    position: relative;
+    z-index: 1;
+    color: var(--white-color);
+    max-width: 800px;
+    padding: 20px;
+    animation: fadeInSlideContent 1s 0.5s ease-out forwards;
+    opacity: 0;
+}
+
+@keyframes fadeInSlideContent {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.slide-content h2 {
+    font-size: 3rem;
+    margin-bottom: 20px;
+    font-weight: 700;
+}
+
+.slide-content p {
+    font-size: 1.2rem;
+    margin-bottom: 30px;
+}
+
+.slider-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: rgba(255, 255, 255, 0.3);
+    color: var(--white-color);
+    border: none;
+    padding: 15px;
+    font-size: 1.5rem;
+    cursor: pointer;
+    z-index: 10;
+    transition: background-color var(--transition-speed);
+    border-radius: 50%;
+}
+
+.slider-nav:hover {
+    background-color: rgba(255, 255, 255, 0.6);
+}
+
+.slider-nav.prev {
+    left: 10px;
+}
+
+.slider-nav.next {
+    right: 10px;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* --- SECCIÓN OTROS (ENLACES RÁPIDOS, REDES SOCIALES) --- */
+.section-otros {
+    background-color: var(--dark-gray-color);
+    color: var(--light-gray-color);
+    padding: 40px 0;
+}
+
+/* Redes sociales */
+.social-links {
+    display: flex;
+    gap: 20px; /* Espacio entre los iconos */
+    justify-content: center; /* Centra los iconos horizontalmente */
+    align-items: center; /* Centra los iconos verticalmente (si es necesario) */
+    padding: 20px; /* Espacio alrededor del contenedor */
+}
+
+.social-icon {
+    display: block; /* Asegura que el enlace ocupe todo el espacio de la imagen */
+    width: 40px; /* Ancho de los iconos */
+    height: 40px; /* Alto de los iconos */
+    border-radius: 50%; /* Los hace circulares */
+    overflow: hidden; /* Recorta la imagen para que sea circular */
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2); /* Sombra suave */
+    transition: transform 0.3s ease-in-out; /* Animación al pasar el ratón */
+}
+
+.social-icon:hover {
+    transform: scale(1.1); /* Ligeramente más grande al pasar el ratón */
+}
+
+.social-icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Cubre el contenedor manteniendo la proporción */
+}
+
+/* Colores específicos para cada red social (opcional) */
+.whatsapp {
+    background-color: #25D366; /* Verde de WhatsApp */
+}
+
+.facebook {
+    background-color: #1877F2; /* Azul de Facebook */
+}
+
+.instagram {
+    background-color: #E4405F; /* Rosa/Rojo de Instagram */
+    /* Para un degradado más fiel: background: linear-gradient(45deg, #405DE6, #5851DB, #833AB4, #C13584, #E1306C, #FD1D1D); */
+}
+
+.twitter {
+    background-color: #1DA1F2; /* Azul de Twitter */
+}
+
+/* --- FOOTER --- */
+.footer {
+    background-color: var(--dark-gray-color);
+    color: var(--light-gray-color);
+    text-align: center;
+    padding: 25px 0;
+    border-top: 3px solid var(--secondary-color);
+}
+
+.footer p {
+    margin-bottom: 5px;
+    font-size: 0.9rem;
+}
+
+.footer .fa-heart {
+    color: var(--accent-color);
+}
+
+/* --- BOTÓN VOLVER ARRIBA --- */
+.back-to-top {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    background-color: var(--primary-color);
+    color: var(--white-color);
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.2rem;
+    box-shadow: var(--box-shadow);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(20px);
+    transition: opacity var(--transition-speed), visibility var(--transition-speed), transform var(--transition-speed), background-color var(--transition-speed);
+    z-index: 999;
+}
+
+.back-to-top.visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.back-to-top:hover {
+    background-color: var(--accent-color);
+    color: var(--white-color);
+}
+
+/* --- ASISTENTE VIRTUAL (CHATBOT) --- */
+.contenido-pagina {
+    padding: 20px;
+    text-align: center;
+}
+
+/* Estilos para el Botón Flotante (FAB) */
+.chat-fab {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    background-color: #a32d2d;
+    color: white;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    transition: background-color 0.3s ease;
+    z-index: 1000; /* Asegura que esté por encima de otros elementos */
+}
+
+.chat-fab:hover {
+    background-color: #e0cca7;
+}
+
+.chat-fab img, .chat-fab svg { /* Aplicar a img y svg dentro del FAB */
+    width: 30px;
+    height: 30px;
+}
+
+/* Estilos para la Ventana del Chat */
+.chat-ventana {
+    position: fixed;
+    bottom: 100px; /* Ajusta para que no se solape con el FAB en pantallas grandes */
+    right: 25px;
+    width: 350px; /* Ancho fijo en pantallas grandes */
+    max-width: calc(100% - 50px); /* Asegura que no exceda el ancho de la pantalla menos los márgenes */
+    height: 500px; /* Alto fijo en pantallas grandes */
+    max-height: calc(100vh - 120px); /* Límite de altura basado en el viewport, dejando espacio para FAB y otros elementos */
+    background-color: rgb(221, 221, 206);
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    display: none; /* Oculto por defecto */
+    flex-direction: column;
+    overflow: hidden;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+    opacity: 0;
+    transform: translateY(20px);
+    z-index: 999; /* Por debajo del FAB cuando está cerrado, pero por encima del contenido */
+}
+
+.chat-ventana.abierto {
+    display: flex;
+    opacity: 1;
+    transform: translateY(0);
+    z-index: 1001; /* Asegura que esté por encima del FAB cuando está abierto */
+}
+
+.chat-cabecera {
+    background-color: hsl(9, 95%, 30%);
+    color: white;
+    padding: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+}
+
+.chat-cabecera h2 {
+    margin: 0;
+    font-size: 1.2em;
+}
+
+.cerrar-chat {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 1.5em;
+    cursor: pointer;
+}
+
+.chat-cuerpo {
+    flex-grow: 1; /* Permite que esta área crezca para llenar el espacio */
+    padding: 15px;
+    overflow-y: auto; /* Scroll vertical si el contenido excede el alto */
+    background-color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.mensaje {
+    padding: 10px 15px;
+    border-radius: 15px;
+    max-width: 75%; /* Los mensajes no ocupan todo el ancho */
+    word-wrap: break-word; /* Evita que palabras largas rompan el diseño */
+}
+
+.mensaje p {
+    margin: 0;
+    font-size: 0.95em;
+    line-height: 1.4;
+}
+
+.mensaje.usuario {
+    background-color: #a58954;
+    color: rgb(255, 255, 255);
+    align-self: flex-end;
+    border-bottom-right-radius: 5px;
+}
+
+.mensaje.bot {
+    background-color: #a32d2d;
+    color: #ffffff;
+    align-self: flex-start;
+    border-bottom-left-radius: 5px;
+}
+
+.chat-pie {
+    display: flex;
+    padding: 10px;
+    border-top: 1px solid #eee;
+    background-color: #fff;
+}
+
+#chat-entrada {
+    flex-grow: 1; /* El input crece para llenar el espacio */
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 20px;
+    margin-right: 10px;
+    font-size: 0.9em;
+}
+
+#enviar-mensaje {
+    background-color: #cc0404;
+    color: rgb(0, 0, 0);
+    border: none;
+    padding: 10px 15px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 0.9em;
+    transition: background-color 0.3s ease;
+}
+
+#enviar-mensaje:hover {
+    background-color: #9e9e9e;
+}
+
+/* --- RESPONSIVE DESIGN - MEDIA QUERIES --- */
+
+/* Media Query para pantallas hasta 992px de ancho */
+@media (max-width: 992px) {
+    .section-title {
+        font-size: 2.2rem;
+    }
+    .slide-content h2 {
+        font-size: 2.5rem;
+    }
+    .slide-content p {
+        font-size: 1.1rem;
+    }
+    .contacto-grid { /* Esto no está definido en el CSS original pero sí en el media query */
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Media Query para pantallas hasta 768px de ancho */
+@media (max-width: 768px) {
+    .nav-toggle {
+        display: block; /* Mostrar botón hamburguesa */
+        z-index: 1001; /* Encima del menú */
+    }
+
+    .nav-menu {
+        position: fixed;
+        top: 0;
+        right: -100%; /* Oculto fuera de la pantalla */
+        width: 70%;
+        max-width: 300px;
+        height: 100vh;
+        background-color: var(--dark-gray-color);
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 80px 30px 30px;
+        box-shadow: -5px 0 15px rgba(0,0,0,0.2);
+        transition: right 0.4s cubic-bezier(0.23, 1, 0.32, 1); /* Animación de deslizamiento */
+    }
+
+    .nav-menu.active {
+        right: 0; /* Mostrar menú */
+    }
+
+    .nav-menu-item {
+        margin-left: 0;
+        margin-bottom: 20px;
+        width: 100%;
+    }
+
+    .nav-menu-link {
+        color: var(--white-color);
+        font-size: 1.1rem;
+        display: block; /* Para que ocupe todo el ancho del item */
+    }
+    .nav-menu-link:hover,
+    .nav-menu-link.active {
+        color: var(--secondary-color);
+    }
+    .nav-menu-link::after {
+        display: none; /* No necesitamos subrayado en móvil */
+    }
+
+    .dropdown-menu { /* Ajustes para desplegable en móvil */
+        position: static;
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+        box-shadow: none;
+        background-color: transparent;
+        padding-left: 15px; /* Indentación */
+        display: none; /* Oculto por defecto, se muestra con JS */
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.3s ease-out;
+    }
+    .dropdown-menu.open {
+        display: block; /* Se muestra con JS */
+        max-height: 500px; /* Ajusta según contenido */
+    }
+
+    .dropdown-link {
+        color: var(--light-gray-color);
+        padding: 8px 0;
+    }
+    .dropdown-link:hover {
+        background-color: transparent;
+        color: var(--secondary-color);
+    }
+    .dropdown:hover .dropdown-icon { /* Evitar rotación al pasar el mouse en móvil */
+        transform: none;
+    }
+    .dropdown.open .dropdown-icon { /* Rotar cuando se abre con clic */
+        transform: rotate(180deg);
+    }
+
+    .slider {
+        height: calc(80vh - 60px);
+        margin-top: 60px; /* Ajustar si el header cambia de tamaño */
+    }
+    .slide-content h2 {
+        font-size: 2rem;
+    }
+    .slider-nav {
+        padding: 10px;
+        font-size: 1.2rem;
+    }
+    .slider-nav.prev { left: 10px; }
+    .slider-nav.next { right: 10px; }
+
+    .nosotros-content {
+        flex-direction: column;
+    }
+    .nosotros-image {
+        order: -1; /* Mover imagen arriba en móviles */
+        margin-bottom: 20px;
+    }
+
+    .niveles-grid, .galeria-grid, .noticias-grid { /* Esto no está definido en el CSS original pero sí en el media query */
+        grid-template-columns: 1fr; /* Una columna en móviles */
+    }
+
+    .testimonio-nav { display: none; } /* Podrías implementar swipe en JS */
+
+    /* Media Queries para Responsividad del buscador */
+    .cabecera-contenido {
+        flex-direction: column; /* Apila el logo y el buscador en pantallas pequeñas */
+        align-items: center;
+    }
+    .logo-contenedor {
+        margin-bottom: 15px; /* Espacio entre el logo y el buscador */
+    }
+    .campo-busqueda {
+        width: 200px; /* Reduce el ancho del buscador en móviles */
+    }
+}
+
+/* Media Query para pantallas hasta 480px de ancho (móviles muy pequeños) */
+@media (max-width: 480px) {
+    .container {
+        padding: 0 15px;
+    }
+    .section {
+        padding: 40px 0;
+    }
+    .section-title {
+        font-size: 1.8rem;
+    }
+    .logo-text {
+        display: none; /* Ocultar texto del logo en pantallas muy pequeñas */
+    }
+    .logo-img {
+        height: 40px;
+    }
+    .header.scrolled .logo-img {
+        height: 35px;
+    }
+
+    .slide-content .btn {
+        padding: 10px 20px;
+        font-size: 0.9rem;
+    }
+
+    .footer p {
+        font-size: 0.8rem;
+    }
+
+    /* Media query para la ventana del chat en pantallas más pequeñas */
+    .chat-ventana {
+        width: 100%;
+        height: 100%;
+        max-width: 100%;
+        max-height: 100vh;
+        right: 0;
+        bottom: 0;
+        border-radius: 0;
+    }
+    .chat-fab {
+        bottom: 15px;
+        right: 15px;
+        width: 40px;
+        height: 40px;
+    }
+    .chat-fab img, .chat-fab svg {
+        width: 25px;
+        height: 25px;
+    }
+    .chat-cabecera {
+        border-top-left-radius: 0;
+        border-top-right-radius: 0;
+    }
+
+    /* Buscador en pantallas muy pequeñas */
+    .cabecera {
+        padding: 15px;
+    }
+    .formulario-busqueda {
+        width: 100%; /* El buscador ocupa todo el ancho disponible */
+    }
+    .campo-busqueda {
+        width: 100%; /* El campo ocupa el espacio disponible dentro del formulario */
+        flex-grow: 1; /* Permite que el campo crezca para llenar el espacio */
+    }
+    .boton-busqueda {
+        padding: 10px 15px;
+    }
+}

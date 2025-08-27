@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VOKYIO</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <header class="header">
+        <section>
+            <div class="cabecera-contenido">
+                <div class="logo-contenedor">
+                    <img src="imagenes\logo.png" alt="logo-imagen" class="logo-imagen">
+                </div>
+                <div class="buscador-contenedor">
+                    <form id="formulario-busqueda" class="formulario-busqueda">
+                        <input type="search" id="campo-busqueda" name="q" placeholder="Buscar..." class="campo-busqueda">
+                        <button type="submit" class="boton-busqueda">Buscar</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+        <nav class="nav">
+            <button class="nav-toggle" aria-label="Abrir menú">
+                <i class="fas fa-bars"></i>
+            </button>
+            <ul class="nav-menu">
+                <li class="nav-menu-item"><a href="#inicio" class="nav-menu-link">Inicio</a></li>
+                <li class="nav-menu-item"><a href="nosotras/nosotras.html" class="nav-menu-link">Nosotras</a>
+                <li class="nav-menu-item"><a href="universidades/universidades.html" class="nav-menu-link">Universidades</a>
+                <li class="nav-menu-item"><a href="institutos/institutos.html" class="nav-menu-link">Institutos</a>
+                <li class="nav-menu-item"><a href="becas/becas.html" class="nav-menu-link">Becas</a>
+                <li class="nav-menu-item"><a href="testimonios/testimonios.html" class="nav-menu-link">Testimonios</a>
+            </ul>
+            <div class="registro-derecha">
+                <a href="registro/registro.html">
+                    <button class="registro-boton">Registro</button>
+                </a>
+            </div>
+        </nav>
+    </header>
+
+    <div id="mensajeRegistro" class="hidden bg-green-200 text-green-800 font-semibold py-2 px-4 rounded-md text-center mx-auto mt-6 w-fit">
+        ¡Gracias por registrarte!
+    </div>
+
+    <main>
+        <section id="inicio" class="slider">
+            <div class="slider-container">
+                <div class="slide active" style="background-image: url('imagenes/coleg.jpeg');">
+                    <div class="slide-content">
+                        <h2>Descubre lo que quieras ser</h2>
+                        <p>Encuentra tu vocación, explora tus opciones y accede a becas que impulsan tu futuro</p>
+                        <a href="test vocacional/test.html" class="btn">Descubre tu futuro</a>
+                    </div>
+                </div>
+                <div class="slide" style="background-image: url('imagenes/universidades.jpg');">
+                    <div class="slide-content">
+                        <h2>Tu futuro académico comienza con una buena elección</h2>
+                        <p>Encuentra universidades según tus intereses, ubicación y objetivos</p>
+                        <a href="universidades/universidades.html" class="btn">Universidades</a>
+                    </div>
+                </div>
+                <div class="slide" style="background-image: url('imagenes/instituto.jpg');">
+                    <div class="slide-content">
+                        <h2>¿Qué carrera va contigo?</h2>
+                        <p>Descubre institutos con carreras cortas, prácticas y con alta demanda laboral</p>
+                        <a href="institutos/institutos.html" class="btn">Institutos</a>
+                    </div>
+                </div>
+                <div class="slide" style="background-image: url('imagenes/beca.jpg');">
+                    <div class="slide-content">
+                        <h2>Estudia con apoyo, crece sin límites</h2>
+                        <p>Descubre programas de becas y financiamiento para tu educación superior</p>
+                        <a href="becas/becas.html" class="btn">Becas</a>
+                    </div>
+                </div>
+            </div>
+            <button class="slider-nav prev"><i class="fas fa-chevron-left"></i></button>
+            <button class="slider-nav next"><i class="fas fa-chevron-right"></i></button>
+        </section>
+
+        <section id="contacto" class="section bg-light">
+            <div class="container">
+                <h2 class="section-title">Información de Contacto</h2>
+                <div class="contacto-grid">
+                    <div class="formulario-contacto">
+                        <h4>Contáctanos</h4>
+                        <ul>
+                            <li><a href="#"> Dirección: Av. Benavides N° 254 Lima Perú</a></li>
+                            <li><a href="#">Teléfono: +51 997077198</a></li>
+                        </ul>
+                        <div class="social-links">
+                            <a href="https://whatsapp.com/channel/0029Vb5vZ2x8kyyJJGzAPs2p" class="social-icon Whatsapp" target="_blank">
+                                <img src="imagenes/whatsapp.png" alt="Whatsapp">
+                            </a>
+                            <a href="https://www.facebook.com/jadmiraflores/?locale=es_LA" class="social-icon facebook" target="_blank">
+                                <img src="imagenes/facebook.png" alt="Facebook">
+                            </a>
+                            <a href="https://www.instagram.com/vokyo.2025?igsh=M3hpcDF2bXZsb2hu" class="social-icon instagram" target="_blank">
+                                <img src="imagenes/Instagram.png" alt="Instagram">
+                            </a>
+                            <a href="https://x.com/vokyo2025?t=CGvv8eF9oTA5nExZfAI3ow&s=09" class="social-icon twitter" target="_blank">
+                                <img src="imagenes/X.png" alt="Twitter">
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; <span id="currentYear"></span> .</p>
+            <p>Diseñado con <i class="fas fa-heart"></i> por VOKYO</p>
+        </div>
+    </footer>
+
+    <a href="#" class="back-to-top" aria-label="Volver arriba"><i class="fas fa-arrow-up"></i></a>
+
+    <div id="lightbox" class="lightbox">
+        <span class="lightbox-close">&times;</span>
+        <img class="lightbox-content" id="lightbox-img">
+        <a class="lightbox-prev" onclick="plusSlides(-1)">&#10094;</a>
+        <a class="lightbox-next" onclick="plusSlides(1)">&#10095;</a>
+    </div>
+
+    <div class="chat-fab" id="abrirChat">
+        💬
+    </div>
+
+    <div class="chat-ventana" id="chatVentana">
+        <div class="chat-cabecera">
+            <h2>Asistente Virtual</h2>
+            <button class="cerrar-chat" id="cerrarChat">&times;</button>
+        </div>
+        <div class="chat-cuerpo" id="chatCuerpo">
+            <div class="mensaje bot">
+                <p>¡Hola! ¿Cómo puedo ayudarte hoy?</p>
+            </div>
+        </div>
+        <div class="chat-pie">
+            <input type="text" id="chat-entrada" placeholder="Escribe tu mensaje...">
+            <button id="enviar-mensaje">Enviar</button>
+        </div>
+    </div>
+    
+    <script src="script.js"></script> </body>
+</html>
